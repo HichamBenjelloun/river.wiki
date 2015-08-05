@@ -6,7 +6,7 @@ Le projet est basé sur l'architecture Flux et utilise React pour les composants
 Il est recommandé de connaître React et Flux avant de continuer.
 
 #  Compilation 
-Le projet est configuré pour transpiler tous les fichiers écrits en ECMAScript 6 en Javascript pour qu'ils soient compréhensibles par le navigateur (ECMAScript 6 n'est pas à ce jour supporté par les navigateurs actuels).
+Le projet est configuré pour transpiler tous les fichiers écrits en ECMAScript 6 en Javascript pour qu'ils soient compréhensibles par le navigateur (ECMAScript 6 n'est à ce jour pas supporté par les navigateurs actuels).
 
 Pour compiler l'application, il suffit d'exécuter la commande:
 ```
@@ -21,6 +21,8 @@ Remarques:
 ```
 gulp compress
 ```
+
+Vous pouvez configurer ce fichier en fonction de vos besoin, l'idée ici est d'avoir une base simple et fonctionnelle pour commencer à développer sans se soucier dans l'immédiat de la configuration.
 
 # Description générale d'une application River
 
