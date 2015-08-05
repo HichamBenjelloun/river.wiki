@@ -5,8 +5,8 @@ Le projet est basé sur l'architecture Flux et utilise React pour les composants
 
 Il est recommandé de connaître React et Flux avant de continuer.
 
-#  Premiers pas 
-Le projet est configuré pour transpiler tous les fichiers écrits en ECMAScript 6 en Javascript pour qu'ils soient compréhensible par le navigateur (ECMAScript 6 n'est pas à ce jour supporté par les navigateurs actuels).
+#  Compilation 
+Le projet est configuré pour transpiler tous les fichiers écrits en ECMAScript 6 en Javascript pour qu'ils soient compréhensibles par le navigateur (ECMAScript 6 n'est pas à ce jour supporté par les navigateurs actuels).
 
 Pour compiler l'application, il suffit d'exécuter la commande:
 ```
@@ -22,9 +22,7 @@ Remarques:
 gulp compress
 ```
 
-# Création d'une application
-
-Vous pouvez lire le code de l'application d'exemple, `Todo` pour comprendre comment le framework fonctionne.
+# Description générale d'une application River
 
 ## Aperçu de la structure de l'application
 ### Structure du répertoire de travail
@@ -54,6 +52,22 @@ Dans la première ligne, on informe `TodoStore` que la méthode `_onChange()`, d
 
 Dans la seconde ligne, l'appel de la méthode `requestData()` permet de récupérer de façon asynchrone les données de la source associée au store. Lorsque la source reçoit cette requête, elle récupère les données puis déclenche une action, ici `receiveData()` permettant de faire passer les données au store lorsque celui-ci va la gérer dans sa méthode `handle()`.
 
+```
+handle(payload) {
+  let action = payload.action;
+  switch(action.actionType) {
+    case Actions.TODO_RECEIVE_DATA:
+      this.fetch(action.data);
+      this.setIsLoading(false);
+      this.emitChange();
+      break;
+    // [...]
+  }
+}
+```
+
+*Remarque: Le descripteur `Action` est en fait un raccourci de TodoConstants défini plus haut dans le fichier pour éviter d'avoir à retaper TodoConstants plusieurs fois.*
+
 Une fois que le store récupère les données, il met à jour son état interne et émet un changement. La méthode `_onChange()` qu'on a vu précedemment est donc logiquement appelée et l'état du composant est mis à jour.
 
 ```
@@ -72,3 +86,5 @@ En résumé,
 2. Le composant demande au store de mettre à jour ses données à partir de sa source à l'aide de la méthode `requestData()`.
 3. La source récupère les données et déclenche envoie une action avec les données récupérées.
 4. La méthode `handle()` du store est appelée et le store met à jour son état interne en fonction des données récupérées. Il émet une notification de changement à l'aide de la méthode `emitChange()`. Comme on l'a précisé dans le point 1., la méthode `_onChange()` du composant est appelée, et la boucle est bouclée! 
+
+Vous pouvez lire le code de l'application d'exemple, `Todo` pour comprendre comment le framework fonctionne, ou lire les prochains tutoriels pour savoir comment développer chaque composant de l'application.
