@@ -68,8 +68,7 @@ Dans cette méthode, on précise au composant que que le champs `todos` de son �
 
 En résumé,
 
-- Le composant est monté et s'enregistre une fonction de callback auprès du store. Cette fonction de callback va re utilisée pour mettre à jour l'état du composant. Plusieurs possibilités:
-..1. Le composant demande au store de récupérer les données auprès de sa source lorsqu'il a été monté.
-- Le store appelle la méthode `fetch()` de sa source qui envoie une action lorsque les données onnt été récupérées. Cette action est gérée par le store pour mettre à jour son état interne.
-- Lorsque le store a mis à jour son état interne, il émet une notification de changement. La méthode de callback enregistrée précédemment par le composant est donc appelée.
-
+1. Le composant est monté et s'enregistre une fonction de callback auprès du store. Cette fonction de callback va être utilisée pour mettre à jour l'état du composant.
+2. Le composant demande au store de mettre à jour ses données à partir de sa source à l'aide de la méthode `requestData()`.
+3. La source récupère les données et déclenche envoie une action avec les données récupérées.
+4. La méthode `handle()` du store est appelée et le store met à jour son état interne en fonction des données récupérées. Il émet une notification de changement à l'aide de la méthode `emitChange()`. Comme on l'a précisé dans le point 1., la méthode `_onChange()` du composant est appelée, et la boucle est bouclée! 
