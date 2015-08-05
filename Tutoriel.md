@@ -1,12 +1,16 @@
 # Introduction
-Le framework River est un framework MVC permettant de développer rapidement des interfaces clients basées sur React et ECMAScript 6.
+Le framework River est un framework MVC basé sur l'architecture Flux. 
 
-Le projet est basé sur l'architecture Flux et utilise React pour les composants visuels. Le framework River propose une implémentation de Flux en proposant une gestion automatique des événements.
+*Remarque: Il est recommandé de connaître React et Flux avant de continuer.*
 
-Il est recommandé de connaître React et Flux avant de continuer.
+Le framework propose les fonctionnalités suivantes:
+- Implémentation de Flux.
+- Classes de base permettant de gérer les services communs.
+- Couche modèle avec fonctionnalités de validation de champs.
+
 
 #  Compilation 
-Le projet est configuré pour transpiler tous les fichiers écrits en ECMAScript 6 en Javascript pour qu'ils soient compréhensibles par le navigateur (ECMAScript 6 n'est à ce jour pas supporté par les navigateurs actuels).
+Le projet est configuré pour compiler (transpiler?) tous les fichiers écrits en ECMAScript 6 en Javascript pour qu'ils soient compréhensibles par le navigateur (ECMAScript 6 n'est à ce jour pas supporté par les navigateurs actuels).
 
 Pour compiler l'application, il suffit d'exécuter la commande:
 ```
@@ -22,7 +26,12 @@ Remarques:
 gulp compress
 ```
 
-Vous pouvez configurer ce fichier en fonction de vos besoin, l'idée ici est d'avoir une base simple et fonctionnelle pour commencer à développer sans se soucier dans l'immédiat de la configuration.
+Par défaut, le projet est configurer pour compiler, puis compresser l'application, donc la commande suivante devrait suffire:
+```
+gulp
+```
+
+Vous pouvez configurer ce fichier en fonction de vos besoins, l'idée ici est d'avoir une base simple et fonctionnelle pour commencer à développer sans se soucier dans l'immédiat de la configuration.
 
 # Description générale d'une application River
 
@@ -32,8 +41,8 @@ Le répertoire de travail se présente sous la forme suivante:
 
 - `sources`: contient l'ensemble des sources de l'applications. Une source est une classe étendant la classe de base `Source` et implémentant la méthode `fetch()`, dont le rôle est de retourner des données.
 - `stores`: contient l'ensemble des stores de l'application. Un store est une classe étendant la classe de base `Store` et implémentant la méthode  `handle()` permettant de modifier son état interne en fonction de l'action reçue. C'est là où sont stockées les données localement.
-- `models`: Contient l'ensemble des modèles de l'application
-- `constants`: Contient l'ensemble des constantes décrivants les actions utilisateurs. Ces constantes permettent de donner un nom aux actions utilisateurs qui vont être utilisés par le store et les créateurs d'actions pour communiquer.
+- `models`: Contient l'ensemble des modèles de l'application. Ils permettent de décrire la structure des différents objet et de leur attribuer un type et des contraintes utiles pour la validation de formulaire.
+- `constants`: Contient l'ensemble des constantes décrivants les actions utilisateurs. Ces constantes permettent de donner un nom aux actions utilisateurs qui vont être utilisés par les créateurs d'actions et les stores pour communiquer entre eux *via* le Dispatcher. Le Dispatcher est un service permettant de diriger les actions vers les fonctions de callback enregistrées par les stores. Ces fonctions de callback correspondent en fait aux méthodes `handle()` des différents stores, qui sont automatiquement enregistrées auprès du Dispatcher lorsque les stores sont instanciés. 
 - `actions`: Contient l'ensemble des actions utilisateurs. Chaque action se charge d'envoyer une charge utile (un objet contenant des données, appelé `payload`) à l'ensemble des stores concernés par l'action.
 - `components`: les composants React. L'état de ces composants et initialisé et mis à jour exclusivement à partir des stores.
 
