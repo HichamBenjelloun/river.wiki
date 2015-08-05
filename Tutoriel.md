@@ -22,4 +22,54 @@ Remarques:
 gulp compress
 ```
 
+# Création d'une application
+
+Vous pouvez lire le code de l'application d'exemple, `Todo` pour comprendre comment le framework fonctionne.
+
+## Aperçu de la structure de l'application
+### Structure du répertoire de travail
+Le répertoire de travail se présente sous la forme suivante:
+
+- `sources`: contient l'ensemble des sources de l'applications. Une source est une classe étendant la classe de base `Source` et implémentant la méthode `fetch()`, dont le rôle est de retourner des données.
+- `stores`: contient l'ensemble des stores de l'application. Un store est une classe étendant la classe de base `Store` et implémentant la méthode  `handle()` permettant de modifier son état interne en fonction de l'action reçue. C'est là où sont stockées les données localement.
+- `models`: Contient l'ensemble des modèles de l'application
+- `constants`: Contient l'ensemble des constantes décrivants les actions utilisateurs. Ces constantes permettent de donner un nom aux actions utilisateurs qui vont être utilisés par le store et les créateurs d'actions pour communiquer.
+- `actions`: Contient l'ensemble des actions utilisateurs. Chaque action se charge d'envoyer une charge utile (un objet contenant des données, appelé `payload`) à l'ensemble des stores concernés par l'action.
+- `components`: les composants React. L'état de ces composants et initialisé et mis à jour exclusivement à partir des stores.
+
+### Déroulement de l'application et communication entre les composants
+Pour comprendre comment ces composants intéragissent entre eux, expliquons ce qui se passe avec l'application `Todo`. Nous verrons par la suite plus en détail comment écrire chacun des composants de l'application
+
+- L'utilisateur charge l'application, React réalise le rendu du composant principal (appelé dans  `index.js`).
+- Le composant `Todos`, lorsqu'il est monté, s'enregistre auprès du `TodoStore` qui se charge de récupérer les données. Cet enregistrement se déroule dans la méthode `componentDidMount()`:
+
+```
+componentDidMount() {
+   TodoStore.addChangeListener(this._onChange.bind(this));
+   TodoStore.requestData();
+}
+```
+
+Dans la première ligne, on informe `TodoStore` que la méthode `_onChange()`, définie dans le composant, doit être appelée à chaque fois que le store est mis à jour (le store notifie cette mise à jour en appelant la méthode `emitChange()` de `Store`, comme on le verra par la suite).
+
+Dans la seconde ligne, l'appel de la méthode `requestData()` permet de récupérer de façon asynchrone les données de la source associée au store. Lorsque la source reçoit cette requête, elle récupère les données puis déclenche une action, ici `receiveData()` permettant de faire passer les données au store lorsque celui-ci va la gérer dans sa méthode `handle()`.
+
+Une fois que le store récupère les données, il met à jour son état interne et émet un changement. La méthode `_onChange()` qu'on a vu précedemment est donc logiquement appelée et l'état du composant est mis à jour.
+
+```
+_onChange() {
+  this.setState({
+    todos: TodoStore.getAll()
+  });
+}
+```
+
+Dans cette méthode, on précise au composant que que le champs `todos` de son état (state) doit être mis à jour avec les valeurs retournées par `TodoStore.getAll()`.
+
+En résumé,
+
+- Le composant est monté et s'enregistre une fonction de callback auprès du store. Cette fonction de callback va re utilisée pour mettre à jour l'état du composant. Plusieurs possibilités:
+..1. Le composant demande au store de récupérer les données auprès de sa source lorsqu'il a été monté.
+- Le store appelle la méthode `fetch()` de sa source qui envoie une action lorsque les données onnt été récupérées. Cette action est gérée par le store pour mettre à jour son état interne.
+- Lorsque le store a mis à jour son état interne, il émet une notification de changement. La méthode de callback enregistrée précédemment par le composant est donc appelée.
 
