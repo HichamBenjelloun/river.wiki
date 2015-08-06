@@ -167,3 +167,13 @@ L'idée ici est, pour chaque type d'action, modifier l'état interne du store et
 
 
 ## Étape 6: création des composants
+
+On ne détaillera pas comment créer un composant React, car ce n'est pas l'objet de ce tutoriel. Pour cela, vous pouvez lire le tutoriel officiel à l'adresse suivante:
+
+[Tutoriel React de Facebook](https://facebook.github.io/react/)
+
+Le composant principal `Todos`, possède un champs `todos` dans son état qu'on met à jour à l'aide de la méthode `getAll()` du `TodoStore`. Il possède également un méthode `_onChange()` qui définit ce qui est réalisé lorsque le store est mis à jour. Lorsque le composant est monté, la méthode `componentDidMount()` est appelée. C'est dans cette méthode qu'on dit la méthode `_onChange()` doit être appelée lorsque le store est mis à jour en utilisant la méthode `addChangeListener()` du store.  
+
+Les actions, définies dans `TodoActions` sont déclenchées dans les méthodes privées du composants, qui sont appelées lorsqu'un événement associé au composant est appelé.
+
+Pour plus de détails, lisez le code de l'exemple dans le dossier `components` du dépôt, ça devrait être assez clair si vous êtes familier avec React.
