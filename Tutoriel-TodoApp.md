@@ -1,6 +1,6 @@
 # Créer une TodoApp
 
-Ce tutoriel est consacré à la création d'une application Todo simple. Il s'agit d'ajouter des éléments à une liste et de les marquer comme *fait*.
+Ce tutoriel est consacré à la création d'une application Todo simple. Il s'agit de pouvoir ajouter des éléments à une liste, de pouvoir les marquer comme *fait* ou  deles supprimer.
 
 Les étapes de la création d'une application sont les suivantes:
 
