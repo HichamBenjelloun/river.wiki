@@ -12,8 +12,7 @@ Les étapes de la création d'une application sont les suivantes:
 6. Création des composants visuels.
 
 ## Étape 1: définition des constantes
-
-Créez un fichier `TodoConstants` dans le dossier `constants`. Le but de ve fichier est de définir les noms des actions seveur/vue dont on pourrait avoir besoin.
+Créez un fichier `TodoConstants.js` dans le dossier `constants`. Le but de ve fichier est de définir les noms des actions seveur/vue dont on pourrait avoir besoin.
 
 ```
 import keyMirror from 'react/lib/keyMirror';
@@ -29,7 +28,7 @@ export default keyMirror({
 Dans cet exemple, on a une action `TODO_RECEIVE_DATA` décrivant la réception par le store des données de l'application et trois actions `TODO_CREATE`, `TODO_DESTROY`, `TODO_TOGGLE` permettant respectivement de créer, supprimer et marquer un item comme fait.
 
 ## Étape 2: création des actions
-Dans cette étape, on définit des actions, i.e des méthodes permettant de répartir des données. Créez un fichier `TodoActions` dans le dossier actions.
+Dans cette étape, on définit des actions, i.e des méthodes permettant de répartir des données. Créez un fichier `TodoActions.js` dans le dossier actions.
 
 ```
 
@@ -50,7 +49,7 @@ export default {
 }
 ```
 
-- On utilise la méthode handleViewAction du Dispatcher pour signifier au Dispatcher que l'action provient de la vue.
+- On utilise la méthode `handleViewAction()` du Dispatcher pour signifier au Dispatcher que l'action provient de la vue.
 - On précise le type de l'action dans le champs `actionType`. Ce champs doit prendre une valeur définie dans le fichier `TodoConstants`.
 
 Maintenant que l'on a définit une action, on pourra l'utiliser là où c'est nécessaire. Pour lancer une action demandant de créer un item avec le texte `Hello, World.`, il suffira de faire:
@@ -63,10 +62,9 @@ Attention, au point actuel, cela ne permet pas de créer un item. Il faudra enco
 
 
 ## Étape 3: création de la source
-
 Cette étape consiste à définir la façon dont les données sont récupérées. Chaque source implémente la méthode `fetch()` dont l'objectif est de renvoyer une action avec la dernière version des données.
 
-Créez un fichier TodoSource dans le dossier `sources`:
+Créez un fichier `TodoSource.js` dans le dossier `sources`:
 
 ```
 import Source from '../core/sources/Source';
@@ -101,10 +99,9 @@ La classe `TodoSource` implémente les méthodes suivantes:
 - `fetch()`: définit comment les données sont récupérées et envoyées via l'action associée à la réception de données. C'est la méthode qui est appelée à partir du store.
 
 ## Étape 4: création du modèle.
+Le but du modèle est d'encapsuler un objet dans une instance de classe offrant des fonctionnalités de validation de champs.
 
-Le but du modèle est d'encapsuler un objet JSON dans une classe offrant des fonctionnalités de validation de champs.
-
-Créez un fichier `Todo` dans le dossier `models`:
+Créez un fichier `Todo.js` dans le dossier `models`:
 
 ```
 import Model from '../core/models/Model';
@@ -135,7 +132,7 @@ La méthode `fields()` retourne un tableau associatif permettant de définir com
 
 Le but du store est de définir la gestion des actions reçues. Les actions sont gérées dans la méthode `handle()`.
 
-Créez une classe `TodoStore` dans le dossier `stores` et qui étend la classe `GroupStore` (permet de définir un store contenant une liste d'item de même type). 
+Créez une classe `TodoStore.js` dans le dossier `stores` et qui étend la classe `GroupStore` (permet de définir un store contenant une liste d'item de même type). 
 
 Définissez le type des éléments du groupe dans le constructeur:
 
