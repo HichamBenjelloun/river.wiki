@@ -79,7 +79,7 @@ class TodoSource extends Source {
     }
 
     data() {
-        data = [{id: 1, text: 'Hello, World.', done: false}];
+        return [{id: 1, text: 'Hello, World.', done: false}];
     }
 
     action(data) {
