@@ -83,7 +83,7 @@ class TodoSource extends Source {
     }
 
     action(data) {
-
+        TodoActions.receiveData(data);
     }
 
     fetch() {
