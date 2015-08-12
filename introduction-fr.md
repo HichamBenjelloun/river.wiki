@@ -1,5 +1,5 @@
 # Introduction
-Le framework River est un framework MVC basé sur l'architecture Flux.
+Le framework River est un framework basé sur l'architecture Flux.
 
 Le framework propose les fonctionnalités suivantes:
 - Implémentation de Flux.
