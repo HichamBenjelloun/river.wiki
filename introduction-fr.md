@@ -1,15 +1,6 @@
 # Introduction
 Le framework River est un framework MVC basé sur l'architecture Flux.
 
-
-Remarques:  Flux est bien une architecture MVC. Le modèle correspond aux stores. La vue correspond aux composants React. Le contrôleur à la fonction de callback `handle()` de River enregistrée auprès du Dispatcher. La communication entre ces élément se fait de façon unidirectionnelle: Le store met à jour la vue lorsqu'il émet une notification de changement, ensuite la vue active le contrôleur (côté vue) qui émet une action qui va être routée vers le contrôleur du store (la méthode `handle()` du store).
-
-- View: DOM event.
-- View controller: ViewController (`_onMySpecificAction()`).
-- Controller: Action is created and sent *via* Dispatcher .
-- Model controller: StoreController (`handle()`).
-- Model: Store is updated and emit change that updates the view.
-
 Le framework propose les fonctionnalités suivantes:
 - Implémentation de Flux.
 - Classes de base permettant de gérer les services communs.
