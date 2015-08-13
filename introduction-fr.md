@@ -50,7 +50,7 @@ Pour comprendre comment ces composants intéragissent entre eux, expliquons ce q
 - L'utilisateur charge l'application, React réalise le rendu du composant principal (appelé dans  `index.js`).
 - Le composant `Todos`, lorsqu'il est monté, s'enregistre auprès du `TodoStore` qui se charge de récupérer les données. Cet enregistrement se déroule dans la méthode `componentDidMount()`:
 
-```
+```javascript
 componentDidMount() {
    TodoStore.addChangeListener(this._onChange.bind(this));
    TodoStore.requestData();
@@ -61,7 +61,7 @@ Dans la première ligne, on informe `TodoStore` que la méthode `_onChange()`, d
 
 Dans la seconde ligne, l'appel de la méthode `requestData()` permet de récupérer de façon asynchrone les données de la source associée au store. Lorsque la source reçoit cette requête, elle récupère les données puis déclenche une action, ici `receiveData()` permettant de faire passer les données au store lorsque celui-ci va la gérer dans sa méthode `handle()`.
 
-```
+```javascript
 handle(payload) {
   let action = payload.action;
   switch(action.actionType) {
@@ -79,7 +79,7 @@ handle(payload) {
 
 Une fois que le store récupère les données, il met à jour son état interne et émet un changement. La méthode `_onChange()` qu'on a vu précedemment est donc logiquement appelée et l'état du composant est mis à jour.
 
-```
+```javascript
 _onChange() {
   this.setState({
     todos: TodoStore.getAll()
