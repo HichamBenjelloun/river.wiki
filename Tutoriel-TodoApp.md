@@ -14,7 +14,7 @@ Les étapes de la création d'une application sont les suivantes:
 ## Étape 1: définition des constantes
 Créez un fichier `TodoConstants.js` dans le dossier `constants`. Le but de ve fichier est de définir les noms des actions seveur/vue dont on pourrait avoir besoin.
 
-```
+```javascript
 import keyMirror from 'react/lib/keyMirror';
 
 export default keyMirror({
@@ -30,8 +30,7 @@ Dans cet exemple, on a une action `TODO_RECEIVE_DATA` décrivant la réception p
 ## Étape 2: création des actions
 Dans cette étape, on définit des actions, i.e des méthodes permettant de répartir des données. Créez un fichier `TodoActions.js` dans le dossier actions.
 
-```
-
+```javascript
 import Dispatcher from '../core/dispatcher/Dispatcher'
 import TodoConstants from '../constants/TodoConstants';
 
@@ -54,7 +53,7 @@ export default {
 
 Maintenant que l'on a définit une action, on pourra l'utiliser là où c'est nécessaire. Pour lancer une action demandant de créer un item avec le texte `Hello, World.`, il suffira de faire:
 
-```
+```javascript
 TodoActions.create('Hello, World.');
 ```
 
@@ -66,7 +65,7 @@ Cette étape consiste à définir la façon dont les données sont récupérées
 
 Créez un fichier `TodoSource.js` dans le dossier `sources`:
 
-```
+```javascript
 import Source from '../core/sources/Source';
 import TodoActions from '../actions/TodoActions';
 
@@ -103,7 +102,7 @@ Le but du modèle est d'encapsuler un objet dans une instance de classe offrant 
 
 Créez un fichier `Todo.js` dans le dossier `models`:
 
-```
+```javascript
 import Model from '../core/models/Model';
 import CharField from '../core/models/fields/CharField';
 import BooleanField from '../core/models/fields/BooleanField';
@@ -136,7 +135,7 @@ Créez une classe `TodoStore.js` dans le dossier `stores` et qui étend la class
 
 Définissez le type des éléments du groupe dans le constructeur:
 
-```
+```javascript
    constructor(source) {
         super(source, Todo);
         this._errors = {};
@@ -145,7 +144,7 @@ Définissez le type des éléments du groupe dans le constructeur:
 
 Cette classe doit également implémenter la méthode `handle()`:
 
-```
+```javascript
     handle(payload) {
         let action = payload.action;
 
