@@ -8,7 +8,7 @@ Le framework propose les fonctionnalités suivantes:
 
 
 #  Compilation 
-Le projet est configuré pour compiler (transpiler?) tous les fichiers écrits en ECMAScript 6 en Javascript pour qu'ils soient compréhensibles par le navigateur (ECMAScript 6 n'est à ce jour pas supporté par les navigateurs actuels).
+Le projet est configuré pour compiler le code JavaScript ES6 en Javascript ES5 pour qu'il soit compréhensible par les navigateurs qui ne le supporteraient pas encore.
 
 Pour compiler l'application, il suffit d'exécuter la commande:
 ```
